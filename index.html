@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Búsqueda de Papá Noel · Navidad 2026</title>
+  <style>
+    :root {
+      --bg: #0f171e;
+      --card: #16222c;
+      --card-2: #1c2c38;
+      --border: #2a3e4d;
+      --red: #d9383a;
+      --red-hover: #b82c2e;
+      --green: #1f7a53;
+      --green-light: #2fb37a;
+      --gold: #f0b429;
+      --silver: #cbd5e1;
+      --bronze: #cd7f32;
+      --text: #f3f7fa;
+      --muted: #9ab0c0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2c36 0%, #0b1116 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .status-badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge.online {
+      border-color: var(--green-light);
+      color: #9ff5cd;
+    }
+
+    .status-badge.local {
+      border-color: var(--gold);
+      color: #ffe299;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .countdown-card {
+      background: linear-gradient(135deg, #2b1416 0%, #16222c 100%);
+      border: 1px solid #4d282b;
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .countdown-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .countdown-time {
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+    }
+
+    .countdown-time.closed { color: var(--green-light); }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--red-hover); }
+
+    .btn-secondary {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-secondary:hover { background: #196444; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5c443 0%, #d99b1e 100%);
+      color: #161b20;
+    }
+    .btn-gold:hover { opacity: 0.95; }
+
+    .btn-danger {
+      background: #8f1d1f;
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 7px 11px;
+      border-radius: 9px;
+    }
+    .btn-danger:hover { background: var(--red); }
+
+    .btn-ghost {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      padding: 7px 11px;
+      border-radius: 10px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 6px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    .tab-btn.active {
+      background: var(--card-2);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rules-box {
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--gold);
+      margin-top: 12px;
+    }
+
+    .rules-box strong { color: var(--text); }
+
+    .rules-box ul,
+    .rules-box ol {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .rules-box li { margin-bottom: 8px; }
+    .rules-box li:last-child { margin-bottom: 0; }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+
+    .list-item:last-child { margin-bottom: 0; }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      font-size: 1.45rem;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .points-badge {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .finding-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .finding-photo {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      background: #0b1116;
+    }
+
+    .owner-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .owner-btn {
+      background: #223544;
+      color: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      flex: 1 1 auto;
+    }
+
+    .owner-btn:hover { background: var(--green); }
+
+    .result-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .result-tag.hit {
+      background: rgba(47, 179, 122, 0.2);
+      color: #9ff5cd;
+      border: 1px solid var(--green-light);
+    }
+
+    .result-tag.miss {
+      background: rgba(240, 180, 41, 0.16);
+      color: #ffe299;
+      border: 1px solid var(--gold);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 20px 10px;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 10, 14, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-section {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .admin-section h4 {
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    input[type="file"] {
+      width: 100%;
+      background: var(--bg);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .emoji-opt {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 0;
+      font-size: 1.35rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .emoji-opt.selected {
+      border-color: var(--gold);
+      background: rgba(240, 180, 41, 0.16);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .modal-actions button { flex: 1; }
+
+    .preview-img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    /* Podio Animado (Pantalla completa ideal para la tele) */
+    .podium-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #27151b 0%, #090f14 75%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      z-index: 300;
+      overflow: hidden;
+    }
+
+    .podium-overlay.open { display: flex; }
+
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .podium-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 700px;
+      text-align: center;
+    }
+
+    .podium-title {
+      font-size: clamp(1.6rem, 5vw, 2.5rem);
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-shadow: 0 4px 20px rgba(240, 180, 41, 0.35);
+    }
+
+    .podium-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 34px;
+    }
+
+    .podium-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 12px;
+      height: 310px;
+      padding: 0 8px;
+    }
+
+    .podium-slot {
+      flex: 1;
+      max-width: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .podium-player {
+      opacity: 0;
+      transform: translateY(24px) scale(0.9);
+      margin-bottom: 10px;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .podium-slot.show .podium-player {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .podium-crown {
+      font-size: 1.8rem;
+      margin-bottom: -4px;
+      animation: floatCrown 1.8s ease-in-out infinite;
+    }
+
+    @keyframes floatCrown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .podium-emoji {
+      font-size: clamp(2.1rem, 6vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .podium-name {
+      font-size: clamp(0.95rem, 2.8vw, 1.25rem);
+      font-weight: 800;
+      color: #fff;
+      margin-top: 4px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .podium-pts {
+      font-size: clamp(0.85rem, 2.4vw, 1.05rem);
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .podium-bar {
+      width: 100%;
+      height: 0;
+      border-radius: 16px 16px 4px 4px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 14px;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 900;
+      color: #161b20;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: height 0.85s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    .podium-slot.place-1 .podium-bar {
+      background: linear-gradient(180deg, #ffd86b 0%, #d99b1e 100%);
+    }
+    .podium-slot.place-2 .podium-bar {
+      background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+    }
+    .podium-slot.place-3 .podium-bar {
+      background: linear-gradient(180deg, #e6a86a 0%, #a05a2c 100%);
+    }
+
+    .podium-slot.show.place-1 .podium-bar { height: 185px; }
+    .podium-slot.show.place-2 .podium-bar { height: 135px; }
+    .podium-slot.show.place-3 .podium-bar { height: 95px; }
+
+    .podium-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f7a53;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 400;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show { opacity: 1; }
+    .toast.error { background: var(--red); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span id="connBadge" class="status-badge local">Conectando...</span>
+        <button id="btnOpenRules" class="btn-ghost">📜 Reglas</button>
+        <button id="btnRoom" class="btn-ghost">Sala: <span id="roomLabel">NAVIDAD2026</span></button>
+        <button id="btnOpenAdmin" class="btn-ghost" title="Panel Admin">⚙️</button>
+      </div>
+      <h1 id="appTitle">🎅 Búsqueda de <span>Papá Noel</span></h1>
+      <p class="subtitle">Todos son iguales · No se tocan · Bóveda secreta hasta el cierre</p>
+    </header>
+
+    <div class="countdown-card">
+      <div id="countdownLabel" class="countdown-label">Cierra el 26 de diciembre · 12:00 PM</div>
+      <div id="countdownTime" class="countdown-time">--d --h --m --s</div>
+    </div>
+
+    <div class="actions-grid">
+      <button id="btnOpenRegister" class="btn-secondary">🎄 Registrar mi Papá Noel escondido</button>
+      <button id="btnOpenFound" class="btn-primary">📸 ¡Encontré un Papá Noel!</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="ranking">🏆 Ranking</button>
+      <button class="tab-btn" data-tab="log">📜 Bitácora</button>
+      <button class="tab-btn" data-tab="vault">🔐 Bóveda</button>
+    </div>
+
+    <!-- TAB RANKING -->
+    <section id="tab-ranking" class="panel">
+      <h2>Tabla de Puntos <span id="playerCount" style="font-size:0.82rem;color:var(--muted);">0 jugadores</span></h2>
+      <div style="margin-bottom:12px;">
+        <button id="btnOpenPodium" class="btn-gold hidden" style="width:100%;">🎉 Ver Podio Animado (TV)</button>
+      </div>
+      <div id="rankingList"></div>
+      <div class="rules-box">
+        <strong>Sistema de puntajes:</strong>
+        <ul>
+          <li><strong>+100 pts</strong> por encontrar un Papá Noel (foto en vivo sin tocarlo).</li>
+          <li><strong>+50 pts extra</strong> si además adivinás de quién era.</li>
+          <li><strong>+40 pts para el dueño</strong> si lo encontraron pero NO adivinaron que era suyo.</li>
+          <li><strong>+150 pts al cierre</strong> si tu Papá Noel nunca fue encontrado.</li>
+          <li><strong>Desempate:</strong> en caso de igualdad de puntos, gana quien tenga más hallazgos, luego más aciertos y luego más despistes. Si sigue igual, comparten puesto.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB BITÁCORA -->
+    <section id="tab-log" class="panel hidden">
+      <h2>Bitácora en Vivo</h2>
+      <div id="logList"></div>
+    </section>
+
+    <!-- TAB BÓVEDA -->
+    <section id="tab-vault" class="panel hidden">
+      <h2>Bóveda Secreta / Premiación</h2>
+      <div id="vaultList"></div>
+    </section>
+  </div>
+
+  <!-- PODIO ANIMADO -->
+  <div id="podiumOverlay" class="podium-overlay">
+    <canvas id="confettiCanvas"></canvas>
+    <div class="podium-content">
+      <div class="podium-title">🏆 Podio Final · Navidad 2026</div>
+      <div class="podium-subtitle">¡Búsqueda de Papá Noel!</div>
+      <div id="podiumStage" class="podium-stage"></div>
+      <div class="podium-actions">
+        <button id="btnReplayPodium" class="btn-gold">🔄 Repetir animación</button>
+        <button id="btnClosePodium" class="btn-ghost" style="padding:13px 18px;font-size:0.95rem;">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REGLAS -->
+  <div id="modalRules" class="modal-backdrop">
+    <div class="modal">
+      <h3>
+        <span>📜 Reglamento Oficial</span>
+        <button class="btn-ghost" data-close="modalRules">Cerrar</button>
+      </h3>
+      <div class="rules-box" style="margin-top:0;">
+        <strong>Reglas de la competencia:</strong>
+        <ol>
+          <li>Durante el 24 de diciembre se entregará un papanoelcito a cada uno de los 5 integrantes de la familia.</li>
+          <li>Deberán colocarse en el interior de la casa en un lugar visible (aunque sea parcialmente) pero no habitual, exceptuando baños y garage. Por ejemplo detrás de un portarretrato pero que asome un poco.</li>
+          <li>Cada uno tendrá una planilla donde irá anotando dónde lo encontró y de quien cree que es.</li>
+          <li>Cuando todos hayan encontrado los 5, o el 26 al mediodía, lo que ocurra primero, se harán públicas las planillas para ver quién encontró y acertó más.</li>
+          <li>El premio para el ganador se determinará antes de iniciar la competencia.</li>
+          <li>No vale moverlo de lugar sin previo aviso.</li>
+          <li>Queda abierto el reglamento para ajustar las reglas hasta que comience la competencia.</li>
+        </ol>
+      </div>
+      <div class="rules-box">
+        <strong>Puntajes:</strong>
+        <ul>
+          <li><strong>+100 pts</strong> por cada hallazgo confirmado.</li>
+          <li><strong>+50 pts extra</strong> si adivinaste de quién era.</li>
+          <li><strong>+40 pts (despiste)</strong> para el dueño si lo encontraron pero no adivinaron que era suyo.</li>
+          <li><strong>+150 pts (invicto)</strong> si tu Papá Noel no fue encontrado antes del cierre.</li>
+          <li><strong>Desempate:</strong> en caso de igualdad de puntos, gana quien tenga más hallazgos, luego más aciertos y luego más despistes. Si sigue igual, comparten puesto.</li>
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-close="modalRules">¡Entendido!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REGISTRAR PARTICIPANTE -->
+  <div id="modalRegister" class="modal-backdrop">
+    <div class="modal">
+      <h3>🎄 Registrar mi Papá Noel</h3>
+      <p style="font-size:0.82rem;color:var(--muted);">No subas fotos ni pistas de dónde lo escondiste. Solo anotate cuando ya esté listo.</p>
+      <label for="regName">Tu nombre</label>
+      <input id="regName" type="text" placeholder="Ej: Fede, Katia, Beto..." maxlength="24" />
+      <label>Elegí tu avatar</label>
+      <div id="emojiGrid" class="emoji-grid"></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" data-close="modalRegister">Cancelar</button>
+        <button id="btnSaveRegister" class="btn-secondary">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL HALLAZGO -->
+  <div id="modalFound" class="modal-backdrop">
+    <div class="modal">
+      <h3>📸 Registrar Hallazgo Secreto</h3>
+      <p style="font-size:0.82rem;color:var(--muted);">Sin tocar el muñeco, sacale una foto. Quedará sellada en la Bóveda hasta el 26/12 a las 12:00 PM.</p>
+      <label for="foundBy">¿Quién lo encontró?</label>
+      <select id="foundBy"></select>
+      <label for="foundGuess">¿De quién creés que es?</label>
+      <select id="foundGuess"></select>
+      <label for="foundPhoto">Foto del hallazgo (sin tocarlo)</label>
+      <input id="foundPhoto" type="file" accept="image/*" capture="environment" />
+      <img id="photoPreview" class="preview-img" alt="Vista previa" />
+      <div class="modal-actions">
+        <button class="btn-ghost" data-close="modalFound">Cancelar</button>
+        <button id="btnSaveFound" class="btn-primary">Sellar en Bóveda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN -->
+  <div id="modalAdmin" class="modal-backdrop">
+    <div class="modal">
+      <h3>
+        <span>⚙️ Panel de Admin</span>
+        <button class="btn-ghost" data-close="modalAdmin">Cerrar</button>
+      </h3>
+
+      <div id="adminLock">
+        <label for="adminPinInput">Ingresá el PIN de administrador</label>
+        <input id="adminPinInput" type="password" inputmode="numeric" placeholder="PIN" maxlength="10" />
+        <div class="modal-actions">
+          <button id="btnUnlockAdmin" class="btn-secondary">Desbloquear</button>
+        </div>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="admin-section">
+          <h4>Control de Bóveda y Sala</h4>
+          <div style="display:grid;gap:8px;">
+            <button id="btnAdminToggleClose" class="btn-secondary">Abrir / Cerrar Bóveda</button>
+            <button id="btnAdminResetRoom" class="btn-danger" style="padding:11px;">🗑️ Reiniciar sala completa (borrar todo)</button>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h4>Jugadores registrados</h4>
+          <div id="adminPlayersList"></div>
+        </div>
+
+        <div class="admin-section">
+          <h4>Hallazgos registrados</h4>
+          <div id="adminFindingsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDVxu8TcVqkImRzSde2k6CZhj5pZsQy6u8",
+      authDomain: "busqueda-papanoel.firebaseapp.com",
+      databaseURL: "https://busqueda-papanoel-default-rtdb.firebaseio.com",
+      projectId: "busqueda-papanoel",
+      storageBucket: "busqueda-papanoel.firebasestorage.app",
+      messagingSenderId: "986125725830",
+      appId: "1:986125725830:web:6b596da612b50fb0e2a107"
+    };
+
+    const ADMIN_PIN = "2026";
+    const DEADLINE_MS = new Date("2026-12-26T12:00:00-03:00").getTime();
+    const EMOJIS = ["🎅", "🤶", "🎄", "⛄", "🦌", "🎁", "⭐", "🔔", "🍪", "🧣", "🕯️", "🧦"];
+
+    let roomId = localStorage.getItem("papanoel_room") || "NAVIDAD2026";
+    let selectedEmoji = EMOJIS[0];
+    let compressedPhotoData = "";
+    let db = null;
+    let usingFirebase = false;
+    let adminUnlocked = false;
+    let titleTapCount = 0;
+    let titleTapTimer = null;
+    let podiumTimers = [];
+    let confettiAnimId = null;
+
+    let state = {
+      players: {},
+      findings: {},
+      forceClosed: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg, isError = false) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.className = "toast show" + (isError ? " error" : "");
+      setTimeout(() => { el.className = "toast"; }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isClosed() {
+      return Boolean(state.forceClosed) || Date.now() >= DEADLINE_MS;
+    }
+
+    function getLocalKey() {
+      return "papanoel_state_" + roomId;
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(getLocalKey(), JSON.stringify(state));
+      } catch (e) {
+        console.warn("No se pudo guardar en localStorage:", e);
+      }
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(getLocalKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            players: parsed.players || {},
+            findings: parsed.findings || {},
+            forceClosed: Boolean(parsed.forceClosed)
+          };
+        }
+      } catch (e) {
+        console.warn("Error leyendo localStorage:", e);
+      }
+    }
+
+    function initFirebase() {
+      try {
+        if (typeof firebase === "undefined") throw new Error("SDK no cargado");
+        if (!firebase.apps.length) {
+          firebase.initializeApp(DEFAULT_FIREBASE_CONFIG);
+        }
+        db = firebase.database();
+        attachRoomListener();
+      } catch (err) {
+        console.warn("Fallback a modo local:", err);
+        usingFirebase = false;
+        setBadge(false);
+        loadLocal();
+        renderAll();
+      }
+    }
+
+    function attachRoomListener() {
+      const ref = db.ref("salas/" + roomId);
+      ref.on(
+        "value",
+        (snap) => {
+          usingFirebase = true;
+          setBadge(true);
+          const val = snap.val();
+          state = {
+            players: (val && val.players) ? val.players : {},
+            findings: (val && val.findings) ? val.findings : {},
+            forceClosed: Boolean(val && val.forceClosed)
+          };
+          saveLocal();
+          renderAll();
+        },
+        (err) => {
+          console.warn("Error de lectura Firebase, usando local:", err);
+          usingFirebase = false;
+          setBadge(false);
+          loadLocal();
+          renderAll();
+        }
+      );
+    }
+
+    function setBadge(online) {
+      const b = $("connBadge");
+      if (online) {
+        b.className = "status-badge online";
+        b.textContent = "🟢 En vivo · Firebase";
+      } else {
+        b.className = "status-badge local";
+        b.textContent = "🟡 Modo Local";
+      }
+      $("roomLabel").textContent = roomId;
+    }
+
+    function persistPlayer(id, data) {
+      state.players[id] = data;
+      saveLocal();
+      if (usingFirebase && db) {
+        db.ref("salas/" + roomId + "/players/" + id).set(data).catch(() => showToast("Guardado solo en este celu", true));
+      }
+      renderAll();
+    }
+
+    function deletePlayer(id) {
+      delete state.players[id];
+      saveLocal();
+      if (usingFirebase && db) {
+        db.ref("salas/" + roomId + "/players/" + id).remove().catch(() => showToast("Error al borrar en Firebase", true));
+      }
+      renderAll();
+    }
+
+    function persistFinding(id, data) {
+      state.findings[id] = data;
+      saveLocal();
+      if (usingFirebase && db) {
+        db.ref("salas/" + roomId + "/findings/" + id).set(data).catch(() => showToast("Guardado solo en este celu", true));
+      }
+      renderAll();
+    }
+
+    function deleteFinding(id) {
+      delete state.findings[id];
+      saveLocal();
+      if (usingFirebase && db) {
+        db.ref("salas/" + roomId + "/findings/" + id).remove().catch(() => showToast("Error al borrar en Firebase", true));
+      }
+      renderAll();
+    }
+
+    function persistOwnerConfirmation(findingId, ownerId) {
+      if (!state.findings[findingId]) return;
+      state.findings[findingId].confirmedOwnerId = ownerId;
+      saveLocal();
+      if (usingFirebase && db) {
+        db.ref("salas/" + roomId + "/findings/" + findingId + "/confirmedOwnerId").set(ownerId);
+      }
+      renderAll();
+    }
+
+    function persistForceClosed(val) {
+      state.forceClosed = val;
+      saveLocal();
+      if (usingFirebase && db) {
+        db.ref("salas/" + roomId + "/forceClosed").set(val);
+      }
+      renderAll();
+    }
+
+    function resetWholeRoom() {
+      state = { players: {}, findings: {}, forceClosed: false };
+      saveLocal();
+      if (usingFirebase && db) {
+        db.ref("salas/" + roomId).remove().catch(() => showToast("Error al reiniciar en Firebase", true));
+      }
+      renderAll();
+    }
+
+    function isSameStanding(a, b) {
+      return (
+        a.points === b.points &&
+        a.foundCount === b.foundCount &&
+        a.hits === b.hits &&
+        a.deceptions === b.deceptions
+      );
+    }
+
+    function computeScores() {
+      const playersArr = Object.entries(state.players).map(([id, p]) => ({
+        id,
+        name: p.name,
+        emoji: p.emoji || "🎅",
+        points: 0,
+        foundCount: 0,
+        hits: 0,
+        deceptions: 0,
+        wasFound: false,
+        rank: 1
+      }));
+      const map = Object.fromEntries(playersArr.map((p) => [p.id, p]));
+      const findingsArr = Object.entries(state.findings).map(([id, f]) => ({ id, ...f }));
+
+      for (const f of findingsArr) {
+        const finder = map[f.finderId];
+        if (f.confirmedOwnerId) {
+          const owner = map[f.confirmedOwnerId];
+          if (owner) owner.wasFound = true;
+          if (finder) {
+            finder.points += 100;
+            finder.foundCount += 1;
+            if (f.guessOwnerId === f.confirmedOwnerId) {
+              finder.points += 50;
+              finder.hits += 1;
+            } else if (owner) {
+              owner.points += 40;
+              owner.deceptions += 1;
+            }
+          }
+        }
+      }
+
+      if (isClosed()) {
+        for (const p of playersArr) {
+          if (!p.wasFound) {
+            p.points += 150;
+          }
+        }
+      }
+
+      // Desempate: puntos -> hallazgos -> aciertos -> despistes -> nombre
+      playersArr.sort((a, b) =>
+        b.points - a.points ||
+        b.foundCount - a.foundCount ||
+        b.hits - a.hits ||
+        b.deceptions - a.deceptions ||
+        a.name.localeCompare(b.name)
+      );
+
+      // Asignación real de puestos (si siguen empatados en todo, comparten puesto)
+      for (let i = 0; i < playersArr.length; i++) {
+        if (i > 0 && isSameStanding(playersArr[i], playersArr[i - 1])) {
+          playersArr[i].rank = playersArr[i - 1].rank;
+        } else {
+          playersArr[i].rank = i + 1;
+        }
+      }
+
+      return playersArr;
+    }
+
+    function renderAll() {
+      const closed = isClosed();
+      $("countdownLabel").textContent = closed
+        ? "🎉 Búsqueda cerrada · ¡A revelar la Bóveda!"
+        : "Cierra el 26 de diciembre · 12:00 PM";
+
+      renderRanking();
+      renderLog();
+      renderVault();
+      if (adminUnlocked) renderAdminLists();
+    }
+
+    function renderRanking() {
+      const scores = computeScores();
+      const closed = isClosed();
+      $("playerCount").textContent = scores.length + (scores.length === 1 ? " jugador" : " jugadores");
+      $("btnOpenPodium").classList.toggle("hidden", !(closed && scores.length > 0));
+
+      const container = $("rankingList");
+      if (!scores.length) {
+        container.innerHTML = '<div class="empty-state">Todavía no se registró nadie. Tocá <strong>Registrar mi Papá Noel escondido</strong> para empezar.</div>';
+        return;
+      }
+
+      container.innerHTML = scores.map((p) => {
+        const medal = p.rank === 1 && p.points > 0 ? "🥇" : p.rank === 2 && p.points > 0 ? "🥈" : p.rank === 3 && p.points > 0 ? "🥉" : `#${p.rank}`;
+        const details = [];
+        if (p.foundCount) details.push(`${p.foundCount} hallazgo${p.foundCount > 1 ? "s" : ""}`);
+        if (p.hits) details.push(`${p.hits} acierto${p.hits > 1 ? "s" : ""}`);
+        if (p.deceptions) details.push(`${p.deceptions} despiste${p.deceptions > 1 ? "s" : ""}`);
+        if (closed && !p.wasFound) details.push("invicto +150");
+        return `
+          <div class="list-item">
+            <div class="player-info">
+              <div class="avatar">${p.emoji}</div>
+              <div>
+                <div class="player-name">${medal} ${escapeHtml(p.name)}</div>
+                <div class="player-meta">${details.length ? details.join(" · ") : "En juego"}</div>
+              </div>
+            </div>
+            <div class="points-badge">${p.points} pts</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderLog() {
+      const container = $("logList");
+      const entries = Object.entries(state.findings)
+        .map(([id, f]) => ({ id, ...f }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (!entries.length) {
+        container.innerHTML = '<div class="empty-state">Aún no hay hallazgos registrados.</div>';
+        return;
+      }
+
+      container.innerHTML = entries.map((f) => {
+        const finder = state.players[f.finderId];
+        const name = finder ? `${finder.emoji} ${escapeHtml(finder.name)}` : "Jugador";
+        const time = f.createdAt ? new Date(f.createdAt).toLocaleString("es-AR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+        return `
+          <div class="list-item">
+            <div>
+              <div class="player-name">📸 ${name} registró un hallazgo secreto</div>
+              <div class="player-meta">${time} · Sellado en Bóveda hasta el cierre</div>
+            </div>
+            <span style="font-size:1.1rem;">${f.confirmedOwnerId ? "✅" : "🔒"}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderVault() {
+      const container = $("vaultList");
+      const closed = isClosed();
+      const entries = Object.entries(state.findings)
+        .map(([id, f]) => ({ id, ...f }))
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      if (!closed) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:2.2rem;margin-bottom:8px;">🔒</div>
+            <strong>Bóveda Sellada</strong><br/>
+            Hay <strong>${entries.length}</strong> hallazgo${entries.length === 1 ? "" : "s"} guardado${entries.length === 1 ? "" : "s"} en secreto.<br/>
+            Las fotos y adivinanzas se destapan automáticamente el <strong>26/12 a las 12:00 PM</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      if (!entries.length) {
+        container.innerHTML = '<div class="empty-state">No hubo hallazgos para revelar. ¡Todos invictos! (+150 pts c/u)</div>';
+        return;
+      }
+
+      const playersList = Object.entries(state.players).map(([id, p]) => ({ id, ...p }));
+
+      container.innerHTML = entries.map((f, idx) => {
+        const finder = state.players[f.finderId];
+        const guess = state.players[f.guessOwnerId];
+        const confirmed = f.confirmedOwnerId ? state.players[f.confirmedOwnerId] : null;
+        const hit = confirmed && f.confirmedOwnerId === f.guessOwnerId;
+
+        const imgHtml = f.photo
+          ? `<img class="finding-photo" src="${f.photo}" alt="Hallazgo ${idx + 1}" />`
+          : `<div class="empty-state" style="padding:12px;">(Sin foto adjunta)</div>`;
+
+        const btnsHtml = playersList
+          .filter((p) => p.id !== f.finderId)
+          .map((p) => `<button class="owner-btn" data-finding="${f.id}" data-owner="${p.id}">${p.emoji} ${escapeHtml(p.name)}</button>`)
+          .join("");
+
+        return `
+          <div class="finding-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong>Hallazgo #${idx + 1} · Encontrado por ${finder ? escapeHtml(finder.name) : "?"}</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">Apostó por: <strong>${guess ? escapeHtml(guess.name) : "?"}</strong></span>
+            </div>
+            ${imgHtml}
+            ${confirmed ? `
+              <div class="result-tag ${hit ? "hit" : "miss"}">
+                ${hit
+                  ? `✅ ¡ACIERTO! Era de ${escapeHtml(confirmed.name)} (+150 pts para ${escapeHtml(finder ? finder.name : "")})`
+                  : `😅 ¡NO ERA! Era de ${escapeHtml(confirmed.name)} (+100 pts buscador, +40 pts despiste para ${escapeHtml(confirmed.name)})`
+                }
+              </div>
+              <div style="margin-top:8px;">
+                <button class="btn-ghost" data-reset-finding="${f.id}">Cambiar dueño confirmado</button>
+              </div>
+            ` : `
+              <div style="font-size:0.82rem;color:var(--gold);font-weight:700;">¿De quién era realmente este Papá Noel?</div>
+              <div class="owner-btns">${btnsHtml}</div>
+            `}
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-owner]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          persistOwnerConfirmation(btn.dataset.finding, btn.dataset.owner);
+          showToast("¡Dueño confirmado y puntos actualizados!");
+        });
+      });
+
+      container.querySelectorAll("[data-reset-finding]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          persistOwnerConfirmation(btn.dataset.resetFinding, null);
+        });
+      });
+    }
+
+    function renderAdminLists() {
+      $("btnAdminToggleClose").textContent = isClosed()
+        ? "🔓 Reabrir juego (sellar Bóveda)"
+        : "🎉 Cerrar juego ahora (destapar Bóveda)";
+
+      const pList = Object.entries(state.players);
+      const pCont = $("adminPlayersList");
+      if (!pList.length) {
+        pCont.innerHTML = '<div class="player-meta">Sin jugadores registrados.</div>';
+      } else {
+        pCont.innerHTML = pList.map(([id, p]) => `
+          <div class="list-item" style="padding:8px 10px;">
+            <span style="font-size:0.88rem;">${p.emoji || "🎅"} <strong>${escapeHtml(p.name)}</strong></span>
+            <button class="btn-danger" data-del-player="${id}">Borrar</button>
+          </div>
+        `).join("");
+        pCont.querySelectorAll("[data-del-player]").forEach((b) => {
+          b.addEventListener("click", () => {
+            if (confirm("¿Borrar a este jugador?")) {
+              deletePlayer(b.dataset.delPlayer);
+              showToast("Jugador borrado");
+            }
+          });
+        });
+      }
+
+      const fList = Object.entries(state.findings).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+      const fCont = $("adminFindingsList");
+      if (!fList.length) {
+        fCont.innerHTML = '<div class="player-meta">Sin hallazgos registrados.</div>';
+      } else {
+        const closed = isClosed();
+        fCont.innerHTML = fList.map(([id, f], idx) => {
+          const finder = state.players[f.finderId];
+          const guess = state.players[f.guessOwnerId];
+          const detail = closed
+            ? `${finder ? escapeHtml(finder.name) : "?"} → ${guess ? escapeHtml(guess.name) : "?"}`
+            : `${finder ? escapeHtml(finder.name) : "?"} (🔒 apuesta oculta)`;
+          return `
+            <div class="list-item" style="padding:8px 10px;">
+              <div style="font-size:0.82rem;">
+                <strong>#${fList.length - idx}</strong> · ${detail}
+              </div>
+              <button class="btn-danger" data-del-finding="${id}">Borrar</button>
+            </div>
+          `;
+        }).join("");
+        fCont.querySelectorAll("[data-del-finding]").forEach((b) => {
+          b.addEventListener("click", () => {
+            if (confirm("¿Borrar este hallazgo?")) {
+              deleteFinding(b.dataset.delFinding);
+              showToast("Hallazgo borrado");
+            }
+          });
+        });
+      }
+    }
+
+    // Podio animado + confeti
+    function clearPodiumTimers() {
+      podiumTimers.forEach((t) => clearTimeout(t));
+      podiumTimers = [];
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const c = $("confettiCanvas");
+      if (c) {
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+
+    function startConfetti() {
+      stopConfetti();
+      const canvas = $("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#d9383a", "#2fb37a", "#f0b429", "#ffffff", "#ffd86b"];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.6,
+        w: 7 + Math.random() * 6,
+        h: 5 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: 2.5 + Math.random() * 3.5,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 8
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        confettiAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function playPodiumAnimation() {
+      clearPodiumTimers();
+      stopConfetti();
+
+      const scores = computeScores();
+      const stage = $("podiumStage");
+      const order = [
+        { slot: 2, data: scores[1] },
+        { slot: 1, data: scores[0] },
+        { slot: 3, data: scores[2] }
+      ];
+
+      stage.innerHTML = order.map(({ slot, data }) => {
+        if (!data) {
+          return `<div class="podium-slot place-${slot}" style="visibility:hidden;"><div class="podium-bar"></div></div>`;
+        }
+        const displayRank = Math.min(data.rank, 3);
+        return `
+          <div class="podium-slot place-${displayRank}" id="podium-slot-${slot}">
+            <div class="podium-player">
+              ${data.rank === 1 ? '<div class="podium-crown">👑</div>' : ""}
+              <div class="podium-emoji">${data.emoji}</div>
+              <div class="podium-name">${escapeHtml(data.name)}</div>
+              <div class="podium-pts">${data.points} pts</div>
+            </div>
+            <div class="podium-bar">${data.rank}°</div>
+          </div>
+        `;
+      }).join("");
+
+      if (scores[2]) {
+        podiumTimers.push(setTimeout(() => {
+          const el = $("podium-slot-3");
+          if (el) el.classList.add("show");
+        }, 250));
+      }
+      if (scores[1]) {
+        podiumTimers.push(setTimeout(() => {
+          const el = $("podium-slot-2");
+          if (el) el.classList.add("show");
+        }, 950));
+      }
+      if (scores[0]) {
+        podiumTimers.push(setTimeout(() => {
+          const el = $("podium-slot-1");
+          if (el) el.classList.add("show");
+          startConfetti();
+        }, 1700));
+      }
+    }
+
+    function openPodium() {
+      $("podiumOverlay").classList.add("open");
+      playPodiumAnimation();
+    }
+
+    function closePodium() {
+      clearPodiumTimers();
+      stopConfetti();
+      $("podiumOverlay").classList.remove("open");
+    }
+
+    function openAdminModal() {
+      $("adminPinInput").value = "";
+      $("adminLock").classList.toggle("hidden", adminUnlocked);
+      $("adminPanel").classList.toggle("hidden", !adminUnlocked);
+      if (adminUnlocked) renderAdminLists();
+      $("modalAdmin").classList.add("open");
+    }
+
+    function updateCountdown() {
+      const el = $("countdownTime");
+      if (isClosed()) {
+        el.textContent = "¡COMPETENCIA CERRADA!";
+        el.classList.add("closed");
+        return;
+      }
+      el.classList.remove("closed");
+      const diff = Math.max(0, DEADLINE_MS - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      el.textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+      if (diff === 0) renderAll();
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 720;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
+          };
+          img.onerror = () => resolve(e.target.result || "");
+          img.src = e.target.result;
+        };
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setupUI() {
+      const grid = $("emojiGrid");
+      grid.innerHTML = EMOJIS.map((em, i) => `<button type="button" class="emoji-opt ${i === 0 ? "selected" : ""}" data-emoji="${em}">${em}</button>`).join("");
+      grid.querySelectorAll(".emoji-opt").forEach((b) => {
+        b.addEventListener("click", () => {
+          selectedEmoji = b.dataset.emoji;
+          grid.querySelectorAll(".emoji-opt").forEach((x) => x.classList.remove("selected"));
+          b.classList.add("selected");
+        });
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          ["ranking", "log", "vault"].forEach((t) => {
+            $("tab-" + t).classList.toggle("hidden", t !== btn.dataset.tab);
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => $(btn.dataset.close).classList.remove("open"));
+      });
+
+      $("btnOpenRules").addEventListener("click", () => $("modalRules").classList.add("open"));
+      $("btnOpenPodium").addEventListener("click", openPodium);
+      $("btnReplayPodium").addEventListener("click", playPodiumAnimation);
+      $("btnClosePodium").addEventListener("click", closePodium);
+
+      $("btnOpenRegister").addEventListener("click", () => {
+        $("regName").value = "";
+        $("modalRegister").classList.add("open");
+      });
+
+      $("btnSaveRegister").addEventListener("click", () => {
+        const name = $("regName").value.trim();
+        if (!name) return showToast("Escribí tu nombre primero", true);
+        const id = "p_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        persistPlayer(id, { name, emoji: selectedEmoji, createdAt: Date.now() });
+        $("modalRegister").classList.remove("open");
+        showToast(`¡${name} ya está en juego!`);
+      });
+
+      $("btnOpenFound").addEventListener("click", () => {
+        if (isClosed()) return showToast("La búsqueda ya está cerrada", true);
+        const list = Object.entries(state.players).map(([id, p]) => ({ id, ...p }));
+        if (list.length < 2) return showToast("Necesitás al menos 2 participantes registrados", true);
+        const opts = list.map((p) => `<option value="${p.id}">${p.emoji} ${escapeHtml(p.name)}</option>`).join("");
+        $("foundBy").innerHTML = opts;
+        $("foundGuess").innerHTML = opts;
+        if (list.length > 1) $("foundGuess").selectedIndex = 1;
+        $("foundPhoto").value = "";
+        $("photoPreview").style.display = "none";
+        compressedPhotoData = "";
+        $("modalFound").classList.add("open");
+      });
+
+      $("foundPhoto").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressedPhotoData = await compressImage(file);
+        if (compressedPhotoData) {
+          $("photoPreview").src = compressedPhotoData;
+          $("photoPreview").style.display = "block";
+        }
+      });
+
+      $("btnSaveFound").addEventListener("click", () => {
+        const finderId = $("foundBy").value;
+        const guessOwnerId = $("foundGuess").value;
+        if (!finderId || !guessOwnerId) return showToast("Elegí quién encontró y de quién cree que es", true);
+        if (finderId === guessOwnerId) return showToast("No podés apostar por tu propio Papá Noel", true);
+        const id = "f_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        persistFinding(id, {
+          finderId,
+          guessOwnerId,
+          photo: compressedPhotoData || "",
+          createdAt: Date.now(),
+          confirmedOwnerId: null
+        });
+        $("modalFound").classList.remove("open");
+        showToast("🔒 Hallazgo sellado en la Bóveda Secreta");
+      });
+
+      $("btnRoom").addEventListener("click", () => {
+        const next = prompt("Código de sala familiar:", roomId);
+        if (!next) return;
+        const clean = next.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+        if (!clean) return;
+        roomId = clean;
+        localStorage.setItem("papanoel_room", roomId);
+        $("roomLabel").textContent = roomId;
+        if (db) {
+          db.ref("salas/").off();
+          attachRoomListener();
+        } else {
+          loadLocal();
+          renderAll();
+        }
+        showToast("Sala cambiada a " + roomId);
+      });
+
+      $("btnOpenAdmin").addEventListener("click", openAdminModal);
+      $("appTitle").addEventListener("click", () => {
+        titleTapCount++;
+        clearTimeout(titleTapTimer);
+        if (titleTapCount >= 3) {
+          titleTapCount = 0;
+          openAdminModal();
+        } else {
+          titleTapTimer = setTimeout(() => { titleTapCount = 0; }, 800);
+        }
+      });
+
+      $("btnUnlockAdmin").addEventListener("click", () => {
+        if ($("adminPinInput").value.trim() === ADMIN_PIN) {
+          adminUnlocked = true;
+          $("adminLock").classList.add("hidden");
+          $("adminPanel").classList.remove("hidden");
+          renderAdminLists();
+          showToast("Admin desbloqueado");
+        } else {
+          showToast("PIN incorrecto", true);
+        }
+      });
+
+      $("btnAdminToggleClose").addEventListener("click", () => {
+        const next = !state.forceClosed;
+        persistForceClosed(next);
+        if (next) {
+          document.querySelector('[data-tab="vault"]').click();
+          showToast("🎉 Bóveda destapada");
+        } else {
+          showToast("🔒 Bóveda sellada de nuevo");
+        }
+      });
+
+      $("btnAdminResetRoom").addEventListener("click", () => {
+        if (confirm("¿Seguro que querés borrar TODOS los jugadores y hallazgos de " + roomId + "?")) {
+          resetWholeRoom();
+          showToast("Sala reiniciada en cero");
+        }
+      });
+    }
+
+    setupUI();
+    initFirebase();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
